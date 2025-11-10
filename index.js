@@ -1,4 +1,5 @@
 const express = require('express');
+const auth = require('basic-auth');
 const multer = require('multer');
 const xlsx = require('xlsx');
 const path = require('path');
@@ -10,7 +11,26 @@ require('dotenv').config();
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+
+// BASIC AUTH middleware
+const USERNAME = process.env.BASIC_USER;
+const PASSWORD = process.env.BASIC_PASS;
+
+app.use((req, res, next) => {
+  const credentials = auth(req);
+
+  if (!credentials || credentials.name !== USERNAME || credentials.pass !== PASSWORD) {
+    res.setHeader('WWW-Authenticate', 'Basic realm="Protected Area"');
+    return res.status(401).send('Access denied');
+  }
+
+  next();
+});
+
+
+
+app.use('/x8f9a2b7c', express.static(path.join(__dirname, 'public')));
+
 
 
 const upload = multer({ dest: path.join(__dirname, 'tmp') });
@@ -18,6 +38,8 @@ const upload = multer({ dest: path.join(__dirname, 'tmp') });
 // конфиг
 const BITRIX_WEBHOOK_URL = process.env.BITRIX_WEBHOOK_URL || null;
 const AUTO_CREATE_PARENT = (process.env.AUTO_CREATE_PARENT || 'false').toLowerCase() === 'true';
+
+
 
 function normalizeHeader(h) {
   return (h||'').toString().trim().toLowerCase()
