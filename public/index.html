@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bitrix Excel Importer</title>
+  <style>
+    body{font-family: Arial, sans-serif; padding:20px}
+    table{border-collapse:collapse; width:100%; margin-top:10px}
+    td,th{border:1px solid #ddd; padding:6px}
+    .error{color:crimson}
+  </style>
+</head>
+<body>
+  <h2>Bitrix Excel Importer 0.2</h2>
+  <p>Выберите файл Excel (.xlsx или .xls)</p>
+  <input id="fileInput" type="file" accept=".xlsx,.xls" />
+  <br/><br/>
+  <label>Bitrix webhook URL (если не в .env):</label>
+  <input id="webhook" style="width:60%" placeholder="https://yourdomain.bitrix24.ru/rest/1/WEBHOOKCODE/" />
+  <br/><br/>
+  <button id="previewBtn">Предпросмотр</button>
+  <button id="importBtn" disabled>Импорт в Bitrix</button>
+
+  <h3>Статус</h3>
+  <div id="status"></div>
+  <h3>Предпросмотр (первые 100 строк)</h3>
+  <div id="preview"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
