@@ -11,7 +11,7 @@ document.getElementById('previewBtn').addEventListener('click', async ()=>{
   const form = new FormData();
   form.append('file', file);
   document.getElementById('status').textContent = 'Парсинг файла...';
-  const resp = await fetch('/api/preview', { method: 'POST', body: form });
+  const resp = await fetch('/x8f9a2b7c/api/preview', { method: 'POST', body: form });
   const data = await resp.json();
   if (!resp.ok){
     let err = data && data.error ? data.error : 'unknown';
@@ -43,7 +43,7 @@ document.getElementById('importBtn').addEventListener('click', async ()=>{
   if(!confirm('Импортировать '+rows.length+' строк в Bitrix?')) return;
   document.getElementById('status').textContent = 'Запуск импорта...';
   const webhook = document.getElementById('webhook').value || '';
-  const resp = await fetch('/api/import', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ rows, webhookUrl: webhook, matchBy: 'sku' }) });
+  const resp = await fetch('/x8f9a2b7c/api/import', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ rows, webhookUrl: webhook, matchBy: 'sku' }) });
   const data = await resp.json();
   if (!resp.ok){
    document.getElementById('status').innerHTML = `
